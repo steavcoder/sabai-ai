@@ -136,7 +136,9 @@ git push -u origin main
 ### 2) Import project in Vercel
 
 1. Open [https://vercel.com/new](https://vercel.com/new)
-2. Import your GitHub repository
+2. Import your GitHu\
+
+"b repository
 3. Set framework to Next.js (auto-detected)
 4. Add env vars in Vercel project settings:
    - `OLLAMA_BASE_URL`

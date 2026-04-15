@@ -5,52 +5,99 @@ import Image from "next/image";
 import {
   Clock3,
   Ellipsis,
+  LayoutDashboard,
   Library,
   Menu,
   MessageCirclePlus,
   Search,
+  Sparkles,
   SquarePen,
+  UserRound,
   X,
 } from "lucide-react";
 import { useState } from "react";
 
-function SidebarContent() {
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
-      <div className="mb-6 hidden items-center gap-2 lg:flex">
-        <Image src="/logo.png" alt="Sabai AI logo" width={44} height={44} priority />
+      <div className="mb-8 flex items-center gap-3">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+          <Image src="/logo.png" alt="Sabai AI logo" width={32} height={32} priority />
+        </div>
         <div>
-          <h1 className="text-3xl font-semibold text-[#2c2c40]">Sabai AI</h1>
-          <p className="text-xs text-[#81819d]">Khmer + English local assistant</p>
+          <h1 className="text-lg font-semibold tracking-tight text-white">Sabai AI</h1>
+          <p className="text-xs text-white/55">Smart Daily Helper for Cambodia</p>
         </div>
       </div>
 
-      <button className="mb-3 flex items-center gap-2 rounded-xl bg-[#7668d7] px-3 py-2 text-sm font-medium text-white">
-        <MessageCirclePlus size={16} />
-        New Chat
-      </button>
-      <button className="mb-2 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#32324a] hover:bg-[#efeff8]">
-        <Search size={16} />
-        Search Chats
-      </button>
-      <button className="mb-6 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#32324a] hover:bg-[#efeff8]">
-        <Library size={16} />
-        Library
-      </button>
+      <nav className="flex flex-col gap-1">
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+        >
+          <LayoutDashboard size={18} />
+          Dashboard
+        </button>
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-orange-400/35 via-fuchsia-500/25 to-violet-600/35 px-3 py-2.5 text-sm font-medium text-white ring-1 ring-white/20"
+        >
+          <Sparkles size={18} className="text-amber-200" />
+          AI Assistant
+        </button>
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+        >
+          <MessageCirclePlus size={18} />
+          Quick Chat
+        </button>
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+        >
+          <Search size={18} />
+          Search Chats
+        </button>
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+        >
+          <Library size={18} />
+          Library
+        </button>
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+        >
+          <UserRound size={18} />
+          Profile
+        </button>
+      </nav>
 
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#8f8faa]">
-        Recent Chats
-      </p>
-      <div className="space-y-1">
-        {["Save money plan", "Food under $3", "Transport advice"].map((item) => (
-          <div
-            key={item}
-            className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-[#50506b] hover:bg-[#efeff8]"
-          >
-            <Clock3 size={14} />
-            {item}
-          </div>
-        ))}
+      <div className="mt-8 border-t border-white/10 pt-6">
+        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
+          Recent
+        </p>
+        <div className="space-y-1">
+          {["Save money plan", "Food under $3", "Transport advice"].map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={onNavigate}
+              className="flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left text-sm text-white/65 transition hover:bg-white/10 hover:text-white"
+            >
+              <Clock3 size={14} className="shrink-0 opacity-60" />
+              {item}
+            </button>
+          ))}
+        </div>
       </div>
     </>
   );
@@ -60,38 +107,42 @@ export default function Home() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <main className="flex h-screen flex-col overflow-hidden bg-gradient-to-br from-[#7668d7] via-[#7a75db] to-[#968ae8] p-0">
-      <div className="flex items-center justify-between border-b border-[#e6e6f4] bg-white px-3 py-2 lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileSidebarOpen(true)}
-          className="rounded-lg p-2 text-[#2f2f47]"
-          aria-label="Open sidebar"
-        >
-          <Menu size={18} />
-        </button>
-        <div className="flex items-center gap-2 rounded-full bg-[#f2f2fb] px-3 py-1.5">
-          <Image src="/logo.png" alt="Sabai AI logo" width={26} height={26} />
-          <span className="text-base font-semibold text-[#2c2c40]">Sabai AI</span>
-        </div>
-        <div className="flex items-center gap-1 text-[#535373]">
-          <button type="button" className="rounded-lg p-2" aria-label="New chat">
-            <SquarePen size={17} />
-          </button>
-          <button type="button" className="rounded-lg p-2" aria-label="More options">
-            <Ellipsis size={17} />
-          </button>
-        </div>
-      </div>
+    <main className="relative flex h-screen flex-col overflow-hidden bg-gradient-to-br from-[#1a0d2e] via-[#2d1b4e] to-[#1e1b4b] p-0">
+      <div className="app-glow-orbs" aria-hidden />
 
-      <div className="flex min-h-0 flex-1 w-full overflow-hidden bg-[#f8f8fd] shadow-[0_30px_100px_rgba(36,24,94,0.35)]">
-        <aside className="hidden w-72 shrink-0 border-r border-[#e6e6f4] bg-white/70 p-5 lg:flex lg:flex-col">
-          <SidebarContent />
-        </aside>
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+        <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-3 py-2.5 backdrop-blur-xl lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileSidebarOpen(true)}
+            className="rounded-xl p-2 text-white/90 transition hover:bg-white/10"
+            aria-label="Open sidebar"
+          >
+            <Menu size={20} />
+          </button>
+          <div className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 ring-1 ring-white/15">
+            <Image src="/logo.png" alt="Sabai AI logo" width={24} height={24} />
+            <span className="text-sm font-semibold text-white">Sabai AI</span>
+          </div>
+          <div className="flex items-center gap-0.5 text-white/80">
+            <button type="button" className="rounded-xl p-2 hover:bg-white/10" aria-label="New chat">
+              <SquarePen size={18} />
+            </button>
+            <button type="button" className="rounded-xl p-2 hover:bg-white/10" aria-label="More options">
+              <Ellipsis size={18} />
+            </button>
+          </div>
+        </div>
 
-        <section className="flex min-h-0 min-w-0 flex-1 flex-col p-3 sm:p-6">
-          <ChatScreen />
-        </section>
+        <div className="flex min-h-0 flex-1 w-full overflow-hidden">
+          <aside className="relative z-10 hidden w-[280px] shrink-0 flex-col border-r border-white/10 bg-white/10 p-5 backdrop-blur-2xl lg:flex">
+            <SidebarContent />
+          </aside>
+
+          <section className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col px-3 pb-2 pt-3 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-3 lg:pt-8">
+            <ChatScreen />
+          </section>
+        </div>
       </div>
 
       <div
@@ -103,40 +154,27 @@ export default function Home() {
       >
         <button
           type="button"
-          className="absolute inset-0 bg-black/25"
+          className="absolute inset-0 bg-black/40 backdrop-blur-sm"
           onClick={() => setMobileSidebarOpen(false)}
           aria-label="Close sidebar backdrop"
         />
         <aside
-          className={`absolute left-0 top-0 h-full w-[78%] max-w-[320px] border-r border-[#e6e6f4] bg-[#f8f8fd] p-4 shadow-xl transition-transform duration-300 ease-out ${
+          className={`absolute left-0 top-0 h-full w-[82%] max-w-[300px] border-r border-white/15 bg-white/15 p-4 shadow-2xl backdrop-blur-2xl transition-transform duration-300 ease-out ${
             mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Image src="/logo.png" alt="Sabai AI logo" width={24} height={24} />
-              <div>
-                <span className="block font-semibold text-[#2c2c40]">Sabai AI</span>
-                <span className="block text-[11px] text-[#81819d]">Khmer + English local assistant</span>
-              </div>
-            </div>
+          <div className="mb-4 flex items-center justify-end">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
-              className="rounded-lg p-1.5 text-[#606080]"
+              className="rounded-xl p-2 text-white/80 hover:bg-white/10"
               aria-label="Close sidebar"
             >
-              <X size={16} />
+              <X size={18} />
             </button>
           </div>
-          <SidebarContent />
+          <SidebarContent onNavigate={() => setMobileSidebarOpen(false)} />
         </aside>
-      </div>
-
-      <div className="shrink-0 py-2 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
-          Powered by Sabai AI - KHOEUN Sopheak
-        </p>
       </div>
     </main>
   );

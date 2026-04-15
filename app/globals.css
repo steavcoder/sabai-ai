@@ -19,6 +19,40 @@ body {
   overflow: hidden;
 }
 
+/* Orbyte-style ambient orbs (decorative) */
+.app-glow-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.app-glow-orbs::before,
+.app-glow-orbs::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+
+.app-glow-orbs::before {
+  width: min(70vw, 520px);
+  height: min(70vw, 520px);
+  top: -10%;
+  right: -5%;
+  background: radial-gradient(circle, #f97316 0%, #c084fc 45%, transparent 70%);
+}
+
+.app-glow-orbs::after {
+  width: min(60vw, 420px);
+  height: min(60vw, 420px);
+  bottom: 10%;
+  left: -8%;
+  background: radial-gradient(circle, #6366f1 0%, #a855f7 50%, transparent 70%);
+}
+
 @keyframes logo-cycle-spin {
   0% {
     transform: rotate(0deg) scale(0.92) translateY(0px);
